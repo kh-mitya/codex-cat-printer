@@ -8,7 +8,7 @@ The plugin implements one specific reverse-engineered printer family: Cat/Meow B
 
 | Model | Store identity | Bluetooth | Result |
 | --- | --- | --- | --- |
-| MX10 | ALE-HOP 1684000 / FunPrint | Advertises `AF30`; connects through `AE30`, `AE01`, `AE02` | Text, Cyrillic, layouts, images, status, and feed verified |
+| MX10 | ALE-HOP 1684000 / FunPrint | Advertises `AF30`; connects through `AE30`, `AE01`, `AE02` | macOS: text, Cyrillic, layouts, images, status, and feed verified. Linux verification in progress |
 
 ### Reported in compatible open-source implementations
 
@@ -28,7 +28,7 @@ A device is considered a likely candidate when at least one of these is true:
 
 1. It advertises service `AF30` or `AE30`.
 2. Its Bluetooth name starts with a known family prefix such as `GB`, `GT`, `YT`, `MX`, `C9`, or `PD`.
-3. The user explicitly supplies its Bluetooth name or CoreBluetooth UUID.
+3. The user explicitly supplies its Bluetooth name, CoreBluetooth UUID, or Linux MAC address.
 
 Before printing, the driver still requires service `AE30` or `AF30` and write characteristic `AE01`. Notify characteristic `AE02` is used when available.
 

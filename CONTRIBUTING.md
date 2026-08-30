@@ -15,8 +15,22 @@ Do not post Bluetooth captures containing unrelated personal device data. New pr
 Before submitting code, run:
 
 ```bash
-./scripts/build-driver
-python3 -m py_compile scripts/server.py
+python3 -m unittest discover -s tests -v
+python3 -m py_compile scripts/server.py scripts/cat_protocol.py scripts/linux_driver.py
 ```
 
-The project intentionally keeps runtime dependencies at zero: Python standard library plus native macOS frameworks.
+On macOS, also rebuild the native helper:
+
+```bash
+./scripts/build-driver
+```
+
+On Linux, prepare the isolated runtime and test a render without consuming paper:
+
+```bash
+./scripts/setup-linux
+printf '%s' '{"mode":"label","title":"LINUX","body":"Render test"}' \
+  | ./scripts/linux-driver render /tmp/cat-printer-linux.png
+```
+
+The macOS runtime uses native Apple frameworks and has no third-party runtime dependencies. The Linux runtime keeps Bleak and Pillow in a plugin-local virtual environment.

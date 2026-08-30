@@ -10,7 +10,7 @@ from typing import Any, Dict, Optional
 
 
 SERVER_NAME = "cat-printer"
-SERVER_VERSION = "1.1.0"
+SERVER_VERSION = "1.2.0"
 
 
 def object_schema(properties: Dict[str, Any], required=None) -> Dict[str, Any]:
@@ -28,7 +28,7 @@ def printer_property() -> Dict[str, Any]:
     return {
         "type": "string",
         "maxLength": 160,
-        "description": "Optional Bluetooth name or CoreBluetooth UUID. Omit to auto-select a single compatible printer.",
+        "description": "Optional Bluetooth name or identifier (CoreBluetooth UUID on macOS, MAC address on Linux). Omit to auto-select a single compatible printer.",
     }
 
 
@@ -212,7 +212,7 @@ def result_text(text: str, structured=None, is_error=False) -> Dict[str, Any]:
 
 def run_driver(driver: str, command: str, job=None, timeout=110, extra_args=None) -> Dict[str, Any]:
     if not os.path.isfile(driver) or not os.access(driver, os.X_OK):
-        raise MCPError("Native Cat printer driver is missing or not executable.")
+        raise MCPError("Cat printer driver is missing or not executable.")
     payload = None if job is None else json.dumps(job, ensure_ascii=False)
     process = subprocess.run(
         [driver, command] + list(extra_args or []),

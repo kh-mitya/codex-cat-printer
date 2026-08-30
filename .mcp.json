@@ -5,7 +5,7 @@
       "args": [],
       "cwd": ".",
       "enabled": true,
-      "startup_timeout_sec": 30,
+      "startup_timeout_sec": 180,
       "tool_timeout_sec": 120,
       "default_tools_approval_mode": "approve",
       "tools": {

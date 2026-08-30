@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+PLUGIN_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+PYTHON="$PLUGIN_DIR/.venv/bin/python3"
+
+if [ ! -x "$PYTHON" ]; then
+  echo "Linux runtime is not installed. Run ./scripts/setup-linux first." >&2
+  exit 2
+fi
+
+exec "$PYTHON" "$PLUGIN_DIR/scripts/linux_driver.py" "$@"

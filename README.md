@@ -1,12 +1,12 @@
 # Cat Thermal Printer for Codex
 
-[Русская версия](README.ru.md) · [Compatibility](docs/COMPATIBILITY.md) · [MIT License](LICENSE)
+[Русская версия](README.ru.md) · [Linux setup](docs/LINUX.md) · [Compatibility](docs/COMPATIBILITY.md) · [MIT License](LICENSE)
 
 Print directly from Codex to inexpensive 58 mm Bluetooth pocket printers—without FunPrint, a phone app, cloud services, or Python packages.
 
 The plugin discovers nearby printers, lets Codex choose a specific device by name or UUID, and exposes purpose-built layouts for notes, checklists, receipts, labels, banners, and images.
 
-> **Platform:** macOS. **Protocol:** Cat/Meow BLE `0x5178`, usually `AE30` + `AE01`/`AE02`. **Tested hardware:** MX10 (ALE-HOP 1684000).
+> **Platforms:** macOS and Linux. **Protocol:** Cat/Meow BLE `0x5178`, usually `AE30` + `AE01`/`AE02`. **Tested hardware:** MX10 (ALE-HOP 1684000).
 
 ## Install
 
@@ -20,7 +20,16 @@ Restart Codex or open a new task, turn the printer on, close its phone app, and 
 
 > Find my pocket printer and print “Hello from Codex”.
 
-The native helper is built from source automatically on first use. If macOS asks for Bluetooth access, allow it. If Xcode Command Line Tools are missing, run `xcode-select --install` once.
+On macOS, the native helper is built from source automatically on first use. If macOS asks for Bluetooth access, allow it. If Xcode Command Line Tools are missing, run `xcode-select --install` once.
+
+On Debian/Ubuntu, install the system prerequisites before the first Codex task:
+
+```bash
+sudo apt install bluez python3-venv fonts-dejavu-core
+sudo systemctl enable --now bluetooth
+```
+
+The plugin then creates an isolated Python environment automatically and uses BlueZ through Bleak. It does not modify the system Python. See [Linux setup and troubleshooting](docs/LINUX.md).
 
 ## What you can ask
 
@@ -32,7 +41,7 @@ The native helper is built from source automatically on first use. If macOS asks
 - “Show me the nearby compatible printers.”
 - “Use printer `MX10` for this task.”
 
-When several compatible printers are nearby, Codex can list them and target one by its Bluetooth name or stable macOS CoreBluetooth UUID.
+When several compatible printers are nearby, Codex can list them and target one by its Bluetooth name, stable macOS CoreBluetooth UUID, or Linux MAC address.
 
 ## Layout modes
 
@@ -67,10 +76,11 @@ Classic-Bluetooth `YHK-xxxx`/WalkPrint devices, ESC/POS receipt printers, PeriPa
 
 ```text
 Codex task → cat-printer skill → local STDIO MCP server
-           → native macOS renderer/driver → CoreBluetooth → printer
+           ├→ macOS native driver → CoreBluetooth → printer
+           └→ Linux Python driver → BlueZ/Bleak → printer
 ```
 
-- Text is rendered locally with AppKit, so Unicode and Cyrillic work.
+- Text is rendered locally with AppKit on macOS or Pillow on Linux, so Unicode and Cyrillic work.
 - Images are resized to 384 pixels and converted to 1-bit rows.
 - Communication stays on the Mac and nearby Bluetooth link.
 - The plugin never contacts FunPrint or a printer vendor cloud.
@@ -87,13 +97,15 @@ You can also set `CAT_PRINTER_SELECTOR` in the MCP environment when maintaining 
 
 ## Development
 
-Build the driver and run basic checks:
+Run the platform-neutral checks:
 
 ```bash
-./scripts/build-driver
-python3 -m py_compile scripts/server.py
-./bin/cat-printer-driver list
+python3 -m unittest discover -s tests -v
+python3 -m py_compile scripts/server.py scripts/cat_protocol.py scripts/linux_driver.py
 ```
+
+On macOS, build and inspect with `./scripts/build-driver` and `./bin/cat-printer-driver list`.
+On Linux, run `./scripts/setup-linux` and `./scripts/linux-driver list`.
 
 Render a job without consuming paper:
 
@@ -102,7 +114,7 @@ printf '%s' '{"mode":"label","title":"PREVIEW","body":"No paper used"}' \
   | ./bin/cat-printer-driver render /tmp/cat-printer-preview.png
 ```
 
-The runtime uses only Python 3 from macOS and native Foundation, AppKit, and CoreBluetooth frameworks.
+The macOS runtime uses native Foundation, AppKit, and CoreBluetooth frameworks. Linux dependencies are isolated in the plugin's `.venv` and listed in `requirements-linux.txt`.
 
 ## Privacy and safety
 
