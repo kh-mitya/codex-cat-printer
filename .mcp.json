@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "cat_printer": {
+      "command": "./scripts/run-mcp",
+      "args": [],
+      "cwd": ".",
+      "enabled": true,
+      "startup_timeout_sec": 30,
+      "tool_timeout_sec": 120,
+      "default_tools_approval_mode": "approve",
+      "tools": {
+        "print_note": { "approval_mode": "prompt" },
+        "print_checklist": { "approval_mode": "prompt" },
+        "print_receipt": { "approval_mode": "prompt" },
+        "print_label": { "approval_mode": "prompt" },
+        "print_banner": { "approval_mode": "prompt" },
+        "print_image": { "approval_mode": "prompt" },
+        "feed_paper": { "approval_mode": "prompt" }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+PLUGIN_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+BUILD_DIR="$PLUGIN_DIR/.build"
+BIN_DIR="$PLUGIN_DIR/bin"
+
+mkdir -p "$BUILD_DIR/clang-cache" "$BIN_DIR"
+CLANG_MODULE_CACHE_PATH="$BUILD_DIR/clang-cache" \
+  xcrun clang -O2 -fobjc-arc \
+  -framework Foundation -framework AppKit -framework CoreBluetooth \
+  "$PLUGIN_DIR/scripts/cat_printer_driver.m" \
+  -o "$BIN_DIR/cat-printer-driver"
+
+chmod +x "$BIN_DIR/cat-printer-driver"

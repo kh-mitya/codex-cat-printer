@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+PLUGIN_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+DRIVER="$PLUGIN_DIR/bin/cat-printer-driver"
+
+if [ ! -x "$DRIVER" ]; then
+  "$PLUGIN_DIR/scripts/build-driver"
+fi
+
+exec /usr/bin/python3 "$PLUGIN_DIR/scripts/server.py" --driver "$DRIVER"

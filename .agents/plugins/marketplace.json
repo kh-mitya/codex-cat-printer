@@ -1,0 +1,21 @@
+{
+  "name": "codex-cat-printer",
+  "interface": {
+    "displayName": "Codex Cat Printer"
+  },
+  "plugins": [
+    {
+      "name": "cat-printer",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/kh-mitya/codex-cat-printer.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

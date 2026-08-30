@@ -1,0 +1,30 @@
+{
+  "name": "cat-printer",
+  "version": "1.1.0",
+  "description": "Print notes, lists, receipts, labels, banners, and images on compatible Cat/Meow Bluetooth thermal printers.",
+  "author": {
+    "name": "Mitya K.",
+    "url": "https://github.com/kh-mitya"
+  },
+  "homepage": "https://github.com/kh-mitya/codex-cat-printer#readme",
+  "repository": "https://github.com/kh-mitya/codex-cat-printer",
+  "license": "MIT",
+  "keywords": ["cat-printer", "mx10", "thermal-printer", "bluetooth", "printing", "offline"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Cat Thermal Printer",
+    "shortDescription": "Print from Codex to nearby pocket printers.",
+    "longDescription": "A local macOS plugin for MX10 and compatible Cat/Meow BLE thermal printers. Discover nearby devices and print notes, checklists, receipts, labels, banners, and dithered images without the phone app.",
+    "developerName": "Mitya K.",
+    "category": "Productivity",
+    "capabilities": ["Local Bluetooth", "Multiple printers", "Physical printing", "Offline"],
+    "websiteURL": "https://github.com/kh-mitya/codex-cat-printer",
+    "defaultPrompt": [
+      "Find my nearby pocket printer.",
+      "Print this as a checklist.",
+      "Print the final result of this task."
+    ],
+    "brandColor": "#FF8A3D"
+  }
+}
