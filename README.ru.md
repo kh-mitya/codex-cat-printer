@@ -1,12 +1,12 @@
 # Cat Thermal Printer для Codex
 
-[English](README.md) · [Совместимость](docs/COMPATIBILITY.md) · [Лицензия MIT](LICENSE)
+[English](README.md) · [Linux](docs/LINUX.md) · [Совместимость](docs/COMPATIBILITY.md) · [Лицензия MIT](LICENSE)
 
-Плагин печатает прямо из Codex на дешёвых карманных Bluetooth‑термопринтерах шириной 58 мм — без FunPrint, телефона, облака и сторонних Python‑пакетов.
+Плагин печатает прямо из Codex на дешёвых карманных Bluetooth‑термопринтерах шириной 58 мм — без FunPrint, телефона и облака.
 
 Он находит устройства рядом, умеет выбирать конкретный принтер по имени или UUID и печатает заметки, чек‑листы, чеки, этикетки, баннеры и картинки.
 
-> **Платформа:** macOS. **Протокол:** Cat/Meow BLE `0x5178`, обычно `AE30` + `AE01`/`AE02`. **Проверенное устройство:** MX10 (ALE-HOP 1684000).
+> **Платформы:** macOS и Linux. **Протокол:** Cat/Meow BLE `0x5178`, обычно `AE30` + `AE01`/`AE02`. **Проверенное устройство:** MX10 (ALE-HOP 1684000).
 
 ## Установка
 
@@ -20,7 +20,16 @@ codex plugin marketplace add kh-mitya/codex-cat-printer && codex plugin add cat-
 
 > Найди мой карманный принтер и напечатай «Привет от Codex».
 
-При первом запуске нативный драйвер автоматически собирается из исходников. Разрешите Codex доступ к Bluetooth, если macOS спросит. Если не установлены Xcode Command Line Tools, один раз выполните `xcode-select --install`.
+На macOS нативный драйвер автоматически собирается из исходников при первом запуске. Разрешите Codex доступ к Bluetooth, если система спросит. Если не установлены Xcode Command Line Tools, один раз выполните `xcode-select --install`.
+
+На Debian/Ubuntu сначала установите системные зависимости:
+
+```bash
+sudo apt install bluez python3-venv fonts-dejavu-core
+sudo systemctl enable --now bluetooth
+```
+
+После этого плагин сам создаст изолированное Python‑окружение и будет работать с BlueZ через Bleak, не изменяя системный Python. Подробности — в [инструкции для Linux](docs/LINUX.md).
 
 ## Примеры
 
@@ -31,7 +40,7 @@ codex plugin marketplace add kh-mitya/codex-cat-printer && codex plugin add cat-
 - «Покажи совместимые принтеры рядом».
 - «В этой задаче печатай на `MX10`».
 
-Если рядом несколько принтеров, Codex покажет список и выберет устройство по Bluetooth‑имени или UUID CoreBluetooth.
+Если рядом несколько принтеров, Codex покажет список и выберет устройство по Bluetooth‑имени, UUID CoreBluetooth на macOS или MAC‑адресу на Linux.
 
 ## Совместимость
 

@@ -2,10 +2,26 @@
 set -eu
 
 PLUGIN_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-DRIVER="$PLUGIN_DIR/bin/cat-printer-driver"
 
-if [ ! -x "$DRIVER" ]; then
-  "$PLUGIN_DIR/scripts/build-driver"
-fi
+case "$(uname -s)" in
+  Darwin)
+    DRIVER="$PLUGIN_DIR/bin/cat-printer-driver"
+    if [ ! -x "$DRIVER" ]; then
+      "$PLUGIN_DIR/scripts/build-driver"
+    fi
+    PYTHON=/usr/bin/python3
+    ;;
+  Linux)
+    if [ ! -x "$PLUGIN_DIR/.venv/bin/python3" ]; then
+      "$PLUGIN_DIR/scripts/setup-linux"
+    fi
+    DRIVER="$PLUGIN_DIR/scripts/linux-driver"
+    PYTHON="$PLUGIN_DIR/.venv/bin/python3"
+    ;;
+  *)
+    echo "Unsupported operating system: $(uname -s). This plugin supports macOS and Linux." >&2
+    exit 2
+    ;;
+esac
 
-exec /usr/bin/python3 "$PLUGIN_DIR/scripts/server.py" --driver "$DRIVER"
+exec "$PYTHON" "$PLUGIN_DIR/scripts/server.py" --driver "$DRIVER"
